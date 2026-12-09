@@ -127,6 +127,7 @@
         <button class="lang-btn active" data-lang="pt" aria-pressed="true">PT</button>
         <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
       </div>
+      <a href="#contact" class="nav-cta" data-pt="Contratar" data-en="Hire me"><span class="status-dot" aria-hidden="true"></span>Contratar</a>
     </div>
     <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
       <span class="hamburger-line"></span>
@@ -145,20 +146,21 @@
       <div class="hero-bg-gradient parallax-element" data-speed="0.02"></div>
       <div class="hero-bg-gradient-2 parallax-element" data-speed="-0.015"></div>
       <div class="hero-bg-line parallax-element" data-speed="0.01"></div>
+      <div class="hero-bg-grid"></div>
     </div>
 
     <div class="hero-content">
       <div class="hero-grid">
         <div class="hero-intro-wrapper reveal">
           <div class="hero-intro">
-            <span class="hero-label" data-pt="Desenvolvimento de software" data-en="Software development">
-              <span class="hero-label-dot" aria-hidden="true"></span>
-              Desenvolvimento de software
+            <span class="status-badge" data-pt="Disponível para contratação imediata" data-en="Available for immediate hire">
+              <span class="status-dot" aria-hidden="true"></span>
+              Disponível para contratação imediata
             </span>
 
             <h1>
               Ronald Cussati<br>
-              <span class="subtle" data-pt="Aplicações web e produtos digitais." data-en="Web applications and digital products.">Aplicações web e produtos digitais.</span>
+              <span class="subtle" data-pt="Desenvolvedor Full‑Stack." data-en="Full‑Stack Developer.">Desenvolvedor Full‑Stack.</span>
             </h1>
 
             <p class="hero-description"
@@ -171,33 +173,54 @@
               <a href="#projects" class="btn btn-primary">
                 <span data-pt="Ver projetos" data-en="View projects">Ver projetos</span>
               </a>
-              <a href="https://www.linkedin.com/in/ronald-cussati/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                <span data-pt="LinkedIn" data-en="LinkedIn">LinkedIn</span>
+              <a href="assets/Curriculum_Vitae_Ronald_Cussati_PT.pdf" download="Curriculum_Vitae_Ronald_Cussati_PT.pdf" class="btn btn-secondary" data-resume>
+                <span data-pt="Baixar currículo" data-en="Download résumé">Baixar currículo</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 15V3"/>
+                  <path d="m7 10 5 5 5-5"/>
+                  <path d="M5 21h14"/>
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/ronald-cussati/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+                <span data-pt="LinkedIn" data-en="LinkedIn">LinkedIn</span>
+                <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7"/>
                   <path d="M7 7h10v10"/>
                 </svg>
               </a>
             </div>
+
+            <p class="hero-stack">
+              <span class="hero-stack-label">Stack</span>
+              React · TypeScript · Supabase · Python · SQL · Vercel
+            </p>
           </div>
         </div>
 
         <div class="hero-photo-wrapper reveal reveal-delay-1">
           <div class="hero-photo-container">
             <div class="hero-photo-ambient" aria-hidden="true"></div>
-            <div class="hero-photo-card">
+            <div class="hero-photo-backdrop" aria-hidden="true"></div>
+            <div class="hero-photo-frame">
               <picture>
                 <source srcset="assets/portfolio/profile.webp" type="image/webp">
                 <img src="assets/portfolio/profile.png"
-                     alt="Ronald Cussati — Desenvolvedor de Software"
+                     alt="Ronald Cussati — Desenvolvedor Full-Stack"
                      class="hero-photo-img"
-                     width="707"
-                     height="827"
+                     width="800"
+                     height="800"
                      loading="eager"
                      fetchpriority="high"
                      decoding="async">
               </picture>
-              <div class="hero-photo-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="hero-chip hero-chip-top" aria-hidden="true">
+              <span class="hero-chip-value">10k+</span>
+              <span class="hero-chip-label" data-pt="presentes criados no Nossa Página" data-en="gifts created on Nossa Página">presentes criados no Nossa Página</span>
+            </div>
+            <div class="hero-chip hero-chip-bottom" aria-hidden="true">
+              <span class="status-dot"></span>
+              <span class="hero-chip-label" data-pt="Início imediato" data-en="Can start now">Início imediato</span>
             </div>
           </div>
         </div>
@@ -228,7 +251,7 @@
       </div>
 
       <div class="about-highlights reveal reveal-delay-1">
-        <div class="about-highlight">
+        <div class="about-highlight spotlight">
           <div class="about-highlight-icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m18 16 4-4-4-4"/>
@@ -241,7 +264,7 @@
             <p data-pt="Front-end, back-end, banco de dados e deploy." data-en="Front-end, back-end, database and deployment.">Front-end, back-end, banco de dados e deploy.</p>
           </div>
         </div>
-        <div class="about-highlight">
+        <div class="about-highlight spotlight">
           <div class="about-highlight-icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
@@ -254,7 +277,7 @@
             <p data-pt="SaaS lançado, operando e com recepção positiva." data-en="SaaS launched, operating and well-received.">SaaS lançado, operando e com recepção positiva.</p>
           </div>
         </div>
-        <div class="about-highlight">
+        <div class="about-highlight spotlight">
           <div class="about-highlight-icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/>
@@ -285,7 +308,7 @@
     </div>
 
     <!-- ── Nossa Página — Featured Project ── -->
-    <div class="featured-project reveal">
+    <div class="featured-project spotlight reveal">
       <div class="featured-project-header">
         <div class="featured-project-headline">
           <span class="featured-project-label">
@@ -425,11 +448,93 @@
       </div>
     </div>
 
+    <!-- ── Pizzaria Patinhas — Real business in production ── -->
+    <div class="featured-project spotlight reveal">
+      <div class="featured-project-header">
+        <div class="featured-project-headline">
+          <span class="featured-project-label">
+            <span class="featured-project-label-dot" aria-hidden="true"></span>
+            <span data-pt="Negócio real · Em produção" data-en="Real business · In production">Negócio real · Em produção</span>
+          </span>
+
+          <h3 class="featured-project-title">Pizzaria Patinhas</h3>
+
+          <p class="featured-project-desc"
+            data-pt="Presença digital completa para uma pizzaria com 50 anos de história em Marataízes (ES): site institucional, cardápio digital mobile-first gerado a partir de dados estruturados, painel administrativo com Supabase e automações em Python integradas à API oficial do Instagram para métricas e publicação."
+            data-en="End-to-end digital presence for a 50-year-old pizzeria in Marataízes, Brazil: business website, mobile-first digital menu generated from structured data, admin panel backed by Supabase and Python automations integrated with the official Instagram API for metrics and publishing.">
+            Presença digital completa para uma pizzaria com 50 anos de história em Marataízes (ES): site institucional, cardápio digital mobile-first gerado a partir de dados estruturados, painel administrativo com Supabase e automações em Python integradas à API oficial do Instagram para métricas e publicação.
+          </p>
+        </div>
+
+        <div class="featured-project-aside">
+          <div class="featured-project-meta">
+            <div class="featured-meta-item">
+              <span class="featured-meta-label" data-pt="Tipo" data-en="Type">Tipo</span>
+              <span class="featured-meta-value" data-pt="Site + Cardápio" data-en="Website + Menu">Site + Cardápio</span>
+            </div>
+            <div class="featured-meta-item">
+              <span class="featured-meta-label" data-pt="Papel" data-en="Role">Papel</span>
+              <span class="featured-meta-value">Full-Stack Dev</span>
+            </div>
+            <div class="featured-meta-item">
+              <span class="featured-meta-label">Status</span>
+              <span class="featured-meta-value" data-pt="Em produção" data-en="Live">Em produção</span>
+            </div>
+          </div>
+
+          <div class="featured-project-tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">Python</span>
+            <span class="tag">Supabase</span>
+            <span class="tag">Vercel</span>
+            <span class="tag">Meta Graph API</span>
+          </div>
+
+          <div class="featured-project-actions">
+            <a href="https://pizzariapatinhas.com.br/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              <span data-pt="Visitar site" data-en="Visit website">Visitar site</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="featured-browser-frame">
+        <div class="browser-chrome" aria-hidden="true">
+          <div class="browser-dots">
+            <span class="dot dot-close"></span>
+            <span class="dot dot-minimize"></span>
+            <span class="dot dot-maximize"></span>
+          </div>
+          <div class="browser-address-bar">
+            <svg class="browser-lock-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span class="browser-url">pizzariapatinhas.com.br</span>
+          </div>
+          <div class="browser-chrome-spacer"></div>
+        </div>
+        <div class="browser-viewport">
+          <picture>
+            <source srcset="assets/portfolio/pizzaria-patinhas-home.webp" type="image/webp">
+            <img src="assets/portfolio/pizzaria-patinhas-home.jpg"
+                 alt="Homepage da Pizzaria Patinhas — site em produção"
+                 class="featured-screenshot-img"
+                 loading="lazy"
+                 decoding="async"
+                 width="1200"
+                 height="567">
+          </picture>
+        </div>
+      </div>
+    </div>
+
     <!-- ── Other Projects ── -->
     <div class="projects-grid">
-      <article class="project-card reveal">
+      <article class="project-card spotlight reveal">
         <div class="project-card-header">
-          <span class="project-number">02</span>
+          <span class="project-number">03</span>
           <span class="project-badge" data-pt="Web App" data-en="Web App">Web App</span>
         </div>
         <h3 class="project-title" data-pt="PromptAI — Gerador de Prompts" data-en="PromptAI — Prompt Generator">PromptAI — Gerador de Prompts</h3>
@@ -454,9 +559,9 @@
         </div>
       </article>
 
-      <article class="project-card reveal reveal-delay-1">
+      <article class="project-card spotlight reveal reveal-delay-1">
         <div class="project-card-header">
-          <span class="project-number">03</span>
+          <span class="project-number">04</span>
           <span class="project-badge" data-pt="E-commerce · Encerrado" data-en="E-commerce · Closed">E-commerce · Encerrado</span>
         </div>
         <h3 class="project-title">WONKA</h3>
@@ -477,9 +582,9 @@
         </div>
       </article>
 
-      <article class="project-card reveal reveal-delay-2">
+      <article class="project-card spotlight reveal reveal-delay-2">
         <div class="project-card-header">
-          <span class="project-number">04</span>
+          <span class="project-number">05</span>
           <span class="project-badge" data-pt="Portfólio" data-en="Portfolio">Portfólio</span>
         </div>
         <h3 class="project-title">rc.dev</h3>
@@ -511,7 +616,7 @@
     </div>
 
     <div class="skills-layout reveal">
-      <div class="skill-group">
+      <div class="skill-group spotlight">
         <span class="skill-group-label" data-pt="Front-end" data-en="Front-end">Front-end</span>
         <div class="skill-tags-row">
           <span class="skill-tag">HTML5</span>
@@ -522,7 +627,7 @@
         </div>
       </div>
 
-      <div class="skill-group">
+      <div class="skill-group spotlight">
         <span class="skill-group-label" data-pt="Back-end & Dados" data-en="Back-end & Data">Back-end & Dados</span>
         <div class="skill-tags-row">
           <span class="skill-tag">Supabase</span>
@@ -532,7 +637,7 @@
         </div>
       </div>
 
-      <div class="skill-group">
+      <div class="skill-group spotlight">
         <span class="skill-group-label" data-pt="Ferramentas & Infra" data-en="Tools & Infra">Ferramentas & Infra</span>
         <div class="skill-tags-row">
           <span class="skill-tag">Git</span>
@@ -542,7 +647,7 @@
         </div>
       </div>
 
-      <div class="skill-group">
+      <div class="skill-group spotlight">
         <span class="skill-group-label" data-pt="IA & Automação" data-en="AI & Automation">IA & Automação</span>
         <div class="skill-tags-row">
           <span class="skill-tag">Prompt Engineering</span>
@@ -550,7 +655,7 @@
         </div>
       </div>
 
-      <div class="skill-group">
+      <div class="skill-group spotlight">
         <span class="skill-group-label" data-pt="Suporte & Operações" data-en="Support & Operations">Suporte & Operações</span>
         <div class="skill-tags-row">
           <span class="skill-tag" data-pt="Suporte Técnico" data-en="Technical Support">Suporte Técnico</span>
@@ -560,7 +665,7 @@
         </div>
       </div>
 
-      <div class="skill-group">
+      <div class="skill-group spotlight">
         <span class="skill-group-label" data-pt="Design & Mídia" data-en="Design & Media">Design & Mídia</span>
         <div class="skill-tags-row">
           <span class="skill-tag">Figma</span>
@@ -644,13 +749,13 @@
     </div>
 
     <div class="education-grid reveal">
-      <article class="education-card featured-edu">
+      <article class="education-card spotlight featured-edu">
         <div class="education-issuer">Multivix · Cachoeiro de Itapemirim</div>
         <div class="education-name" data-pt="Bacharelado em Sistemas de Informação" data-en="Bachelor's in Information Systems">Bacharelado em Sistemas de Informação</div>
         <div class="education-detail" data-pt="2024 — 2028 · Em andamento" data-en="2024 — 2028 · In progress">2024 — 2028 · Em andamento</div>
       </article>
 
-      <article class="education-card">
+      <article class="education-card spotlight">
         <div class="education-issuer">Microsoft · Fundação Bradesco</div>
         <div class="education-name">
           <a href="https://drive.google.com/file/d/1YhMgIQkiANkfmXf6f62--zGdMOiROKdF/view?usp=sharing" target="_blank" rel="noopener noreferrer">
@@ -660,7 +765,7 @@
         <div class="education-detail">16h</div>
       </article>
 
-      <article class="education-card">
+      <article class="education-card spotlight">
         <div class="education-issuer" data-pt="Fundação Bradesco" data-en="Bradesco Foundation">Fundação Bradesco</div>
         <div class="education-name">
           <a href="https://drive.google.com/file/d/1_FFJKZsw44dbFBHY7mHUDFv3HvklnTnH/view?usp=sharing" target="_blank" rel="noopener noreferrer"
@@ -671,7 +776,7 @@
         <div class="education-detail">15h</div>
       </article>
 
-      <article class="education-card">
+      <article class="education-card spotlight">
         <div class="education-issuer" data-pt="Fundação Bradesco" data-en="Bradesco Foundation">Fundação Bradesco</div>
         <div class="education-name">
           <a href="https://drive.google.com/file/d/1-oGvz094HpLmkNLRNi1vzEmdGAcMoBNx/view?usp=sharing" target="_blank" rel="noopener noreferrer"
@@ -682,7 +787,7 @@
         <div class="education-detail">15h</div>
       </article>
 
-      <article class="education-card">
+      <article class="education-card spotlight">
         <div class="education-issuer" data-pt="Fundação Bradesco" data-en="Bradesco Foundation">Fundação Bradesco</div>
         <div class="education-name">
           <a href="https://drive.google.com/file/d/11ZMn0wgEPBzwQoowX6Y8l7_2U-6TRhX-/view?usp=sharing" target="_blank" rel="noopener noreferrer"
@@ -693,7 +798,7 @@
         <div class="education-detail">12h</div>
       </article>
 
-      <article class="education-card">
+      <article class="education-card spotlight">
         <div class="education-issuer">Microsoft · Fundação Bradesco</div>
         <div class="education-name">
           <a href="https://drive.google.com/file/d/1uHM4MtPqeg1-XMa0BjGPl1wlDt8qbdeN/view?usp=sharing" target="_blank" rel="noopener noreferrer"
@@ -713,20 +818,30 @@
       <span class="section-number" data-pt="06 — Contato" data-en="06 — Contact">06 — Contato</span>
     </div>
 
+    <div class="contact-status reveal">
+      <span class="status-badge" data-pt="Disponível para contratação imediata" data-en="Available for immediate hire">
+        <span class="status-dot" aria-hidden="true"></span>
+        Disponível para contratação imediata
+      </span>
+    </div>
+
     <h2 class="contact-title reveal">
-      <span data-pt="Interesse em conversar sobre" data-en="Interested in discussing">Interesse em conversar sobre</span><br>
-      <span class="accent-text" data-pt="desenvolvimento e tecnologia?" data-en="development and technology?">desenvolvimento e tecnologia?</span>
+      <span data-pt="Procurando um desenvolvedor" data-en="Looking for a developer">Procurando um desenvolvedor</span><br>
+      <span class="accent-text" data-pt="para o seu time?" data-en="for your team?">para o seu time?</span>
     </h2>
 
     <p class="contact-subtitle reveal reveal-delay-1"
-      data-pt="Disponível para oportunidades em desenvolvimento de software e tecnologia."
-      data-en="Available for opportunities in software development and technology.">
-      Disponível para oportunidades em desenvolvimento de software e tecnologia.
+      data-pt="Estou aberto a vagas em desenvolvimento web, full-stack e tecnologia. Vamos conversar."
+      data-en="I'm open to roles in web development, full-stack and technology. Let's talk.">
+      Estou aberto a vagas em desenvolvimento web, full-stack e tecnologia. Vamos conversar.
     </p>
 
     <div class="contact-buttons reveal reveal-delay-2">
       <a href="https://wa.me/5511992485378" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-        <span data-pt="Entrar em contato" data-en="Get in touch">Entrar em contato</span>
+        <span data-pt="Chamar no WhatsApp" data-en="Message on WhatsApp">Chamar no WhatsApp</span>
+      </a>
+      <a href="assets/Curriculum_Vitae_Ronald_Cussati_PT.pdf" download="Curriculum_Vitae_Ronald_Cussati_PT.pdf" class="btn btn-secondary" data-resume>
+        <span data-pt="Baixar currículo" data-en="Download résumé">Baixar currículo</span>
       </a>
       <a href="https://github.com/ronald-cussati" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/ronald-cussati" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -762,17 +877,12 @@
       }
     });
 
-    // Resume button
-    const resumeBtn = document.getElementById('resumeBtn');
-    if (resumeBtn) {
-      if (lang === 'pt') {
-        resumeBtn.setAttribute('href', 'assets/Curriculum_Vitae_Ronald_Cussati_PT.pdf');
-        resumeBtn.setAttribute('download', 'Curriculum_Vitae_Ronald_Cussati_PT.pdf');
-      } else {
-        resumeBtn.setAttribute('href', 'assets/Curriculum_Vitae_Ronald_Cussati_EN.pdf');
-        resumeBtn.setAttribute('download', 'Curriculum_Vitae_Ronald_Cussati_EN.pdf');
-      }
-    }
+    // Resume buttons
+    const cv = lang === 'pt' ? 'Curriculum_Vitae_Ronald_Cussati_PT.pdf' : 'Curriculum_Vitae_Ronald_Cussati_EN.pdf';
+    document.querySelectorAll('[data-resume]').forEach((a) => {
+      a.setAttribute('href', `assets/${cv}`);
+      a.setAttribute('download', cv);
+    });
 
     // Update lang buttons
     document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -873,7 +983,8 @@
   // ── Scroll Progress ──
   function initScrollProgress() {
     const bar = document.getElementById('scrollProgress');
-    if (!bar) return;
+    const navbar = document.querySelector('.navbar');
+    if (!bar || !navbar) return;
 
     let docHeight = document.documentElement.scrollHeight - window.innerHeight;
     window.addEventListener('resize', () => {
@@ -887,6 +998,7 @@
           const scrollTop = window.scrollY;
           const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
           bar.style.width = `${progress}%`;
+          navbar.classList.toggle('scrolled', scrollTop > 8);
           ticking = false;
         });
         ticking = true;
@@ -906,7 +1018,7 @@
       mobileBtn.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
     });
 
-    navLinks.querySelectorAll('.nav-link').forEach((link) => {
+    navLinks.querySelectorAll('.nav-link, .nav-cta').forEach((link) => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('active');
         mobileBtn.classList.remove('active');
@@ -927,6 +1039,17 @@
       caseToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       casePanel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
     });
+  }
+
+  // ── Card spotlight: feeds cursor position to the CSS glow (desktop only) ──
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest('.spotlight');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
   }
 
   // ── Language Buttons ──
