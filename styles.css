@@ -49,6 +49,7 @@ html, body {
   /* Transitions */
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --duration: 0.25s;
   --duration-slow: 0.5s;
 }
@@ -384,7 +385,7 @@ a {
   position: relative;
   width: 100%;
   max-width: 400px;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
 }
 
 .hero-photo-ambient {
@@ -400,10 +401,9 @@ a {
   z-index: 0;
 }
 
-/* Card behind the cutout; the head breaks out above its top edge */
 .hero-photo-backdrop {
   position: absolute;
-  inset: 20% 0 0 0;
+  inset: 0;
   border-radius: var(--radius-xl);
   background:
     radial-gradient(90% 70% at 50% 18%, rgba(115, 149, 204, 0.38), transparent 70%),
@@ -427,80 +427,29 @@ a {
   -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 10%, transparent 70%);
 }
 
-/* Clips sides and bottom to the card, leaves the top open */
 .hero-photo-frame {
   position: absolute;
   inset: 0;
-  clip-path: inset(-20% 0 0 0 round 0 0 var(--radius-xl) var(--radius-xl));
+  overflow: hidden;
+  border-radius: var(--radius-xl);
   z-index: 2;
 }
 .hero-photo-frame::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 22%;
-  background: linear-gradient(to top, rgba(20, 24, 32, 0.85), transparent);
-  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-  pointer-events: none;
+  content: none;
 }
 
 .hero-photo-img {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 116%;
-  max-width: none;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding-top: 7%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  /* The source photo is cut at the top of the hair: fade that edge into the backdrop instead of showing a hard line */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 7%, #000 24%);
+  mask-image: linear-gradient(to bottom, transparent 7%, #000 24%);
 }
 
-/* Floating glass chips */
-.hero-chip {
-  position: absolute;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: rgba(23, 27, 35, 0.72);
-  backdrop-filter: blur(14px) saturate(1.3);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
-  font-size: 0.75rem;
-  line-height: 1.3;
-  white-space: nowrap;
-  animation: chip-float 6s ease-in-out infinite;
-}
-.hero-chip-top {
-  top: 76%;
-  left: -20%;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-}
-.hero-chip-bottom {
-  top: 30%;
-  right: -12%;
-  animation-delay: -3s;
-}
-.hero-chip-value {
-  font-size: 1.125rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-.hero-chip-label {
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-@keyframes chip-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
 
 /* ── Availability badge (green pulsing dot) ── */
 .status-badge {
@@ -1369,9 +1318,6 @@ a {
   text-align: center;
   padding-bottom: 6rem;
 }
-.contact-status .status-badge {
-  margin-bottom: 1.25rem;
-}
 
 .contact-title {
   font-size: clamp(1.75rem, 4vw, 2.5rem);
@@ -1417,16 +1363,85 @@ footer p {
 /* ══════════════════════
    SCROLL REVEAL
    ══════════════════════ */
-.reveal {
+/* Reveals run as one-shot animations so each element keeps its own hover transitions afterwards.
+   --rd staggers siblings; content stays visible without JS (no .motion-ready) and with reduced motion. */
+.motion-ready .reveal:not(.revealed):not(:focus-within) {
   opacity: 0;
-  transform: translateY(24px);
-  filter: blur(6px);
-  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out), filter 0.8s var(--ease-out);
 }
-.reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-  filter: none;
+.motion-ready .reveal.revealed {
+  animation: reveal-up 0.8s var(--ease-expo) var(--rd, 0s) backwards;
+}
+/* Cards rise from further down with perspective (Framer grid cards) */
+.motion-ready .reveal-lift.revealed {
+  animation-name: reveal-lift;
+  animation-duration: 0.9s;
+}
+/* Hero name flips up word by word (Magnetix headline) */
+.hero-word,
+.hero h1 .subtle {
+  display: inline-block;
+}
+.hero-word {
+  transform-origin: 50% 100%;
+}
+.motion-ready .hero-word.revealed {
+  animation-name: reveal-flip;
+  animation-duration: 0.9s;
+}
+.motion-ready .hero-photo-wrapper.revealed {
+  animation-name: reveal-zoom;
+  animation-duration: 1.1s;
+}
+/* Screenshots slide in from the right inside their frame (Framer/Magnetix slideInRight); the card only fades */
+.motion-ready .featured-project.reveal:not(.revealed):not(:focus-within) .featured-screenshot-img {
+  opacity: 0;
+}
+.motion-ready .featured-project.revealed .featured-screenshot-img {
+  animation: slide-in-right 1s var(--ease-expo) calc(var(--rd, 0s) + 0.3s) backwards;
+}
+/* Tags pop in one by one (Magic UI badges) */
+.motion-ready .reveal:not(.revealed):not(:focus-within) .tag {
+  opacity: 0;
+}
+.motion-ready .revealed .tag {
+  animation: tag-pop 0.5s var(--ease-expo) calc(var(--rd, 0s) + var(--td, 0s)) backwards;
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(30px); filter: blur(6px); }
+}
+@keyframes reveal-lift {
+  from { opacity: 0; transform: perspective(1500px) translateY(90px); filter: blur(6px); }
+}
+@keyframes reveal-flip {
+  from { opacity: 0; transform: perspective(600px) translateY(30px) rotateX(80deg) skewY(10deg); filter: blur(6px); }
+}
+@keyframes reveal-zoom {
+  from { opacity: 0; transform: scale(0.9); filter: blur(10px); }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(60px); }
+}
+@keyframes reveal-fade {
+  from { opacity: 0; }
+}
+@keyframes tag-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.85); filter: blur(4px); }
+}
+/* Project frames settle as they scroll into view (Magnetix scroll-linked images); browsers without scroll timelines skip it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .featured-browser-frame {
+      animation: frame-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+@keyframes frame-settle {
+  from { transform: translateY(50px) scale(0.95); }
+}
+.hero-photo-container {
+  transition: transform 0.5s var(--ease-expo);
 }
 
 /* ══════════════════════
@@ -1462,9 +1477,9 @@ footer p {
 .spotlight:hover::after {
   opacity: 1;
 }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-1 { --rd: 0.1s; }
+.reveal-delay-2 { --rd: 0.2s; }
+.reveal-delay-3 { --rd: 0.3s; }
 
 /* ══════════════════════
    SCROLL PROGRESS BAR
@@ -1494,12 +1509,6 @@ footer p {
   }
   .hero-photo-container {
     max-width: 340px;
-  }
-  .hero-chip-top {
-    left: -6%;
-  }
-  .hero-chip-bottom {
-    right: -4%;
   }
 
   .featured-project-header {
@@ -1602,14 +1611,6 @@ footer p {
   .hero-photo-wrapper {
     justify-content: center;
   }
-  .hero-chip-top {
-    left: -10%;
-  }
-  .hero-chip-bottom {
-    top: auto;
-    bottom: 34%;
-    right: -6%;
-  }
   .nav-cta {
     min-height: 44px;
     padding: 0 18px;
@@ -1700,13 +1701,6 @@ footer p {
     justify-content: center;
   }
 
-  /* Reveal faster on mobile */
-  .reveal {
-    transform: translateY(16px);
-  }
-  .reveal.revealed {
-    transition-duration: 0.4s;
-  }
 }
 
 /* ══════════════════════
@@ -1715,9 +1709,6 @@ footer p {
 @media (max-width: 480px) {
   .hero-photo-container {
     max-width: 220px;
-  }
-  .hero-chip {
-    display: none;
   }
 
   .hero h1 {
@@ -1787,16 +1778,18 @@ footer p {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    filter: none;
+  /* Entrances keep a short fade but lose all movement and blur */
+  .motion-ready .reveal.revealed,
+  .motion-ready .featured-project.revealed .featured-screenshot-img,
+  .motion-ready .revealed .tag {
+    animation-name: reveal-fade !important;
+    animation-duration: 0.5s !important;
   }
-  .hero-chip,
   .status-dot::after {
     animation: none;
   }
@@ -1805,7 +1798,8 @@ footer p {
   .case-study-toggle .toggle-icon {
     transition-duration: 0.01ms !important;
   }
-  .parallax-element {
+  .parallax-element,
+  .hero-intro {
     transform: none !important;
   }
 }
