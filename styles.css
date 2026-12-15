@@ -1847,3 +1847,12 @@ p, h1, h2, h3, h4, h5, h6, span, a {
   overflow-wrap: break-word;
   word-wrap: break-word;
 }
+
+/* Hero entrance: light opens the scene before the content (motion-ready is set in <head>) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bg-gradient { animation: hero-light 1.8s var(--ease-expo) backwards; }
+  .hero-bg-gradient-2 { animation: hero-light 1.8s var(--ease-expo) .15s backwards; }
+  .hero-photo-ambient { animation: hero-ambient 1.6s var(--ease-expo) .35s backwards; }
+}
+@keyframes hero-light { from { opacity: .6; translate: 0 -320px; scale: 1.8; } }
+@keyframes hero-ambient { from { opacity: 0; scale: .5; } }
