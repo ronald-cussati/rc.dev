@@ -1,0 +1,19 @@
+# Ronald Cussati — rc.dev
+
+> Portfólio bilíngue (PT/EN) de Ronald Cussati: estudante de Sistemas de Informação (Multivix), com experiência em suporte técnico N1 / Service Desk e desenvolvimento web full-stack. Disponível para contratação.
+
+## Perfil
+- Suporte técnico N1: atendimento remoto, triagem de chamados, diagnóstico inicial em sistemas empresariais.
+- Desenvolvimento full-stack: React, TanStack Start, Supabase, Vercel, Python, SQL.
+- Inglês avançado.
+
+## Projetos
+- [Nossa Página](https://www.nossapagina.com/): SaaS de presentes digitais personalizados, criado e lançado por Ronald (jun/2026).
+- [Destacaí](https://destacai.tech/): vitrine comercial de melhorias no Perfil da Empresa no Google e sites para negócios locais.
+- [Pizzaria Patinhas](https://pizzariapatinhas.com.br/): site, cardápio digital e painel administrativo para uma pizzaria de Marataízes (ES).
+
+## Links
+- [Portfólio](https://cussati.dev/)
+- [Currículo (PDF)](https://cussati.dev/assets/Ronald_Cussati_Curriculo_N1.pdf)
+- [GitHub](https://github.com/ronald-cussati)
+- [LinkedIn](https://www.linkedin.com/in/ronald-cussati/)
