@@ -551,9 +551,27 @@ a {
 .btn-primary {
   position: relative;
   overflow: hidden;
-  background: var(--text-primary);
+  background-color: var(--text-primary);
   color: var(--bg-primary);
 }
+/* Fill sweeps in from the left on hover, focus and press (also gives touch a response) */
+.btn-primary,
+.btn-secondary {
+  background-image: linear-gradient(var(--fill), var(--fill));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: all var(--duration) var(--ease), background-size 0.45s var(--ease-expo);
+}
+.btn-primary { --fill: #B9CBEA; }
+.btn-secondary { --fill: var(--text-primary); }
+.btn-primary:hover, .btn-primary:focus-visible, .btn-primary:active,
+.btn-secondary:hover, .btn-secondary:focus-visible, .btn-secondary:active {
+  background-size: 100% 100%;
+}
+.btn-secondary:hover, .btn-secondary:focus-visible, .btn-secondary:active {
+  color: var(--bg-primary);
+}
+.btn:active { transform: scale(0.97); }
 .btn-primary::after {
   content: '';
   position: absolute;
@@ -567,19 +585,18 @@ a {
   transform: translateX(120%);
 }
 .btn-primary:hover {
-  background: #fff;
+  background-color: #fff;
   transform: translateY(-1px);
   box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.55);
 }
 
 .btn-secondary {
-  background: var(--bg-secondary);
+  background-color: var(--bg-secondary);
   color: var(--text-secondary);
   border: 1px solid var(--border-primary);
 }
 .btn-secondary:hover {
   border-color: var(--border-hover);
-  color: var(--text-primary);
   transform: translateY(-1px);
 }
 
@@ -1427,16 +1444,36 @@ footer p {
   from { opacity: 0; transform: translateY(30px); filter: blur(6px); }
 }
 @keyframes reveal-lift {
-  from { opacity: 0; transform: perspective(1500px) translateY(90px); filter: blur(6px); }
+  from { opacity: 0; transform: perspective(1500px) translateY(40px); filter: blur(6px); }
 }
 @keyframes reveal-flip {
-  from { opacity: 0; transform: perspective(600px) translateY(30px) rotateX(80deg) skewY(10deg); filter: blur(6px); }
+  from { opacity: 0; transform: perspective(600px) translateY(24px) rotateX(45deg) skewY(4deg); filter: blur(6px); }
 }
 @keyframes reveal-zoom {
   from { opacity: 0; transform: scale(0.9); filter: blur(10px); }
 }
 @keyframes slide-in-right {
-  from { opacity: 0; transform: translateX(60px); }
+  from { opacity: 0; transform: translateX(30px); }
+}
+/* Hero light opens the scene before the content (motion-ready is set in <head>) */
+.hero-bg-gradient { animation: hero-light 1.8s var(--ease-expo) backwards; }
+.hero-bg-gradient-2 { animation: hero-light 1.8s var(--ease-expo) 0.15s backwards; }
+.hero-photo-ambient { animation: hero-ambient 1.6s var(--ease-expo) 0.35s backwards; }
+@keyframes hero-light { from { opacity: 0.6; translate: 0 -240px; scale: 1.6; } }
+@keyframes hero-ambient { from { opacity: 0; scale: 0.5; } }
+/* Items inside grouped sections cascade after their block appears */
+.motion-ready .about-highlights.revealed > *,
+.motion-ready .experience-list.revealed > *,
+.motion-ready .education-grid.revealed > * {
+  animation: reveal-item 0.7s var(--ease-expo) calc(var(--rd, 0s) + 0.12s * var(--i, 0)) backwards;
+}
+.about-highlights > :nth-child(2), .experience-list > :nth-child(2), .education-grid > :nth-child(2) { --i: 1; }
+.about-highlights > :nth-child(3), .experience-list > :nth-child(3), .education-grid > :nth-child(3) { --i: 2; }
+.experience-list > :nth-child(4), .education-grid > :nth-child(4) { --i: 3; }
+.experience-list > :nth-child(5), .education-grid > :nth-child(5) { --i: 4; }
+.education-grid > :nth-child(6) { --i: 5; }
+@keyframes reveal-item {
+  from { opacity: 0; transform: translateY(16px); }
 }
 @keyframes reveal-fade {
   from { opacity: 0; }
@@ -1446,16 +1483,16 @@ footer p {
 }
 /* Project frames settle as they scroll into view (Magnetix scroll-linked images); browsers without scroll timelines skip it */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .featured-browser-frame {
-      animation: frame-settle linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
+  .featured-browser-frame {
+    animation: frame-settle linear both;
+    animation-timeline: view();
   }
 }
+/* settles into place while entering, then drifts up slightly while leaving */
 @keyframes frame-settle {
-  from { transform: translateY(50px) scale(0.95); }
+  cover 0% { transform: translateY(30px) scale(0.96); }
+  cover 30% { transform: none; }
+  cover 100% { transform: translateY(-16px); }
 }
 .hero-photo-container {
   transition: transform 0.5s var(--ease-expo);
@@ -1491,7 +1528,9 @@ footer p {
   z-index: -1;
 }
 .spotlight:hover::before,
-.spotlight:hover::after {
+.spotlight:hover::after,
+.spotlight.spot-on::before,
+.spotlight.spot-on::after {
   opacity: 1;
 }
 .reveal-delay-1 { --rd: 0.1s; }
@@ -1784,40 +1823,6 @@ footer p {
 
   footer {
     padding: 1.5rem 1rem;
-  }
-}
-
-/* ══════════════════════
-   REDUCED MOTION
-   ══════════════════════ */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-  /* Entrances keep a short fade but lose all movement and blur */
-  .motion-ready .reveal.revealed,
-  .motion-ready .featured-project.revealed .featured-screenshot-img,
-  .motion-ready .revealed .tag {
-    animation-name: reveal-fade !important;
-    animation-duration: 0.5s !important;
-  }
-  .status-dot::after {
-    animation: none;
-  }
-  .case-study-panel,
-  .case-study-content,
-  .case-study-toggle .toggle-icon {
-    transition-duration: 0.01ms !important;
-  }
-  .parallax-element,
-  .hero-intro {
-    transform: none !important;
   }
 }
 

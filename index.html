@@ -98,6 +98,7 @@
   ]
 }
 </script>
+<script>if('IntersectionObserver' in window)document.documentElement.classList.add('motion-ready')</script>
 </head>
 <body>
 
@@ -998,11 +999,6 @@
 (() => {
   'use strict';
 
-  // ── Reduced Motion ──
-  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let reducedMotion = mq.matches;
-  mq.addEventListener('change', (e) => { reducedMotion = e.matches; });
-
   // ── Language System ──
   function setLanguage(lang) {
     document.querySelectorAll('[data-pt]').forEach((el) => {
@@ -1038,7 +1034,6 @@
 
   // ── Scroll Reveal ──
   function initReveal() {
-    // Runs with reduced motion too: the CSS then swaps every entrance for a plain fade without movement
     if (!('IntersectionObserver' in window)) return;
 
     const heroWrapper = document.querySelector('.hero-intro-wrapper');
@@ -1120,17 +1115,15 @@
   const heroPhoto = document.querySelector('.hero-photo-container');
   if (heroPhoto && matchMedia('(pointer: fine)').matches) {
     window.addEventListener('pointermove', (e) => {
-      if (reducedMotion || window.scrollY > window.innerHeight) return;
+      if (window.scrollY > window.innerHeight) return;
       const x = e.clientX / window.innerWidth - 0.5;
       const y = e.clientY / window.innerHeight - 0.5;
-      heroPhoto.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${y * -12}deg)`;
+      heroPhoto.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${y * -6}deg)`;
     }, { passive: true });
   }
 
   // ── Parallax (Hero only) ──
   function initParallax() {
-    if (reducedMotion) return;
-
     const parallaxElements = document.querySelectorAll('.parallax-element');
     if (!parallaxElements.length) return;
 
@@ -1163,7 +1156,6 @@
 
   // ── Subtle cursor movement on hero (desktop only) ──
   function initCursorEffect() {
-    if (reducedMotion) return;
     if (window.matchMedia('(hover: none)').matches) return;
 
     const heroIntro = document.querySelector('.hero-intro');
@@ -1247,16 +1239,23 @@
     });
   }
 
-  // ── Card spotlight: feeds cursor position to the CSS glow (desktop only) ──
-  if (window.matchMedia('(hover: hover)').matches) {
-    document.addEventListener('pointermove', (e) => {
-      const card = e.target.closest('.spotlight');
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    }, { passive: true });
-  }
+  // ── Card spotlight: feeds pointer position to the CSS glow; a touch lights the card briefly ──
+  const moveLight = (e) => {
+    const card = e.target.closest('.spotlight');
+    if (!card) return null;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    return card;
+  };
+  document.addEventListener('pointermove', moveLight, { passive: true });
+  document.addEventListener('pointerdown', (e) => {
+    const card = moveLight(e);
+    if (!card || e.pointerType !== 'touch') return;
+    card.classList.add('spot-on');
+    clearTimeout(card._spot);
+    card._spot = setTimeout(() => card.classList.remove('spot-on'), 900);
+  }, { passive: true });
 
   // ── Language Buttons ──
   document.querySelectorAll('.lang-btn').forEach((btn) => {
